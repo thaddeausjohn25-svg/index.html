@@ -1,18 +1,776 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<title>TJ Profit Site</title>
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<style>
-body { font-family: Arial; text-align: center; background: #0f172a; color: white; padding: 30px; }
-h1 { color: #facc15; }
-a { display: block; background: #22c55e; color: white; padding: 15px; margin: 10px; text-decoration: none; border-radius: 10px; font-weight: bold; }
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TEEJAY Profits Site — 9-Week Streak & Slot Portal</title>
+  <style>
+    :root {
+      --bg: #070b14;
+      --surface: #0e1526;
+      --surface-2: #141e36;
+      --surface-3: #1b2847;
+      --border: rgba(148, 163, 184, 0.16);
+      --border-strong: rgba(148, 163, 184, 0.28);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #818cf8;
+      --emerald: #10b981;
+      --emerald-soft: rgba(16, 185, 129, 0.14);
+      --amber: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, 0.14);
+      --rose: #f43f5e;
+      --rose-soft: rgba(244, 63, 94, 0.14);
+      --shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+      --radius: 16px;
+      --radius-sm: 11px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background:
+        radial-gradient(circle at 12% 0%, rgba(56, 189, 248, 0.12), transparent 42%),
+        radial-gradient(circle at 88% 8%, rgba(129, 140, 248, 0.12), transparent 44%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+      padding-bottom: 56px;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 20px 18px 0;
+    }
+
+    /* Header */
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      background: rgba(14, 21, 38, 0.88);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+    }
+
+    .brand-logo {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 16px;
+      color: #04101f;
+      letter-spacing: -0.5px;
+      flex-shrink: 0;
+    }
+
+    .brand h1 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .brand p {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .header-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .streak-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 13px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border-strong);
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+
+    .streak-pill .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 10px var(--emerald);
+    }
+
+    .mode-switch {
+      display: inline-flex;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 3px;
+      gap: 3px;
+    }
+
+    .mode-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 8px 14px;
+      border-radius: 9px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .mode-btn.active {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #051120;
+    }
+
+    .mode-btn:hover:not(.active) {
+      color: var(--text);
+      background: var(--surface-2);
+    }
+
+    /* Navigation tabs */
+    .nav-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .tab-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      padding: 9px 15px;
+      border-radius: 11px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn:hover {
+      color: var(--text);
+      border-color: var(--border-strong);
+    }
+
+    .tab-btn.active {
+      background: var(--surface-3);
+      color: var(--text);
+      border-color: var(--accent);
+      box-shadow: inset 0 0 0 1px rgba(56, 189, 248, 0.25);
+    }
+
+    /* Banners & Alerts */
+    .banner {
+      border-radius: var(--radius-sm);
+      padding: 13px 16px;
+      margin-bottom: 16px;
+      font-size: 0.88rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    .banner.warn {
+      background: var(--amber-soft);
+      border-color: rgba(245, 158, 11, 0.38);
+      color: #fde68a;
+    }
+
+    .banner.info {
+      background: rgba(56, 189, 248, 0.1);
+      border-color: rgba(56, 189, 248, 0.32);
+      color: #bae6fd;
+    }
+
+    .banner.success {
+      background: var(--emerald-soft);
+      border-color: rgba(16, 185, 129, 0.35);
+      color: #a7f3d0;
+    }
+
+    /* Grid & Cards */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    @media (max-width: 920px) {
+      .grid-4 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .grid-3 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .grid-2, .grid-4 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .card-title {
+      font-size: 0.98rem;
+      font-weight: 700;
+    }
+
+    .card-subtitle {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .kpi-label {
+      font-size: 0.78rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 6px;
+    }
+
+    .kpi-value {
+      font-size: 1.5rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .kpi-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .text-emerald { color: var(--emerald); }
+    .text-amber { color: var(--amber); }
+    .text-rose { color: var(--rose); }
+    .text-accent { color: var(--accent); }
+
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      border: 1px solid transparent;
+    }
+
+    .badge.open {
+      background: var(--emerald-soft);
+      color: #6ee7b7;
+      border-color: rgba(16, 185, 129, 0.35);
+    }
+
+    .badge.locked {
+      background: var(--rose-soft);
+      color: #fda4af;
+      border-color: rgba(244, 63, 94, 0.35);
+    }
+
+    .badge.neutral {
+      background: var(--surface-3);
+      color: var(--muted);
+      border-color: var(--border);
+    }
+
+    .badge.win {
+      background: var(--emerald-soft);
+      color: #6ee7b7;
+    }
+
+    .badge.loss {
+      background: var(--rose-soft);
+      color: #fda4af;
+    }
+
+    .badge.warn {
+      background: var(--amber-soft);
+      color: #fde68a;
+    }
+
+    /* 9-Week Streak Tracker */
+    .weeks-grid {
+      display: grid;
+      grid-template-columns: repeat(9, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    @media (max-width: 780px) {
+      .weeks-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .week-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 10px 8px;
+      text-align: center;
+    }
+
+    .week-box.current {
+      border-color: var(--accent);
+      background: rgba(56, 189, 248, 0.12);
+    }
+
+    .week-box .wk-num {
+      font-size: 0.74rem;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .week-box .wk-status {
+      font-size: 0.74rem;
+      font-weight: 700;
+      margin-top: 4px;
+      display: block;
+    }
+
+    /* Forms & Controls */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px;
+      align-items: end;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    label {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    input, select {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      outline: none;
+    }
+
+    input:focus, select:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.18);
+    }
+
+    button.btn {
+      border: 1px solid var(--border-strong);
+      background: var(--surface-2);
+      color: var(--text);
+      padding: 10px 15px;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    button.btn:hover:not(:disabled) {
+      background: var(--surface-3);
+      transform: translateY(-1px);
+    }
+
+    button.btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    button.btn.primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #051120;
+      border: none;
+    }
+
+    button.btn.success {
+      background: rgba(16, 185, 129, 0.2);
+      border-color: rgba(16, 185, 129, 0.45);
+      color: #6ee7b7;
+    }
+
+    button.btn.danger {
+      background: rgba(244, 63, 94, 0.18);
+      border-color: rgba(244, 63, 94, 0.45);
+      color: #fda4af;
+    }
+
+    button.btn.warn {
+      background: rgba(245, 158, 11, 0.18);
+      border-color: rgba(245, 158, 11, 0.45);
+      color: #fde68a;
+    }
+
+    button.btn.sm {
+      padding: 6px 10px;
+      font-size: 0.78rem;
+      border-radius: 8px;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+    }
+
+    th, td {
+      padding: 11px 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    th {
+      background: var(--surface-2);
+      color: var(--muted);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tr:hover td {
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .split-preview {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 11px;
+      background: var(--surface-2);
+      border: 1px dashed var(--border-strong);
+      font-size: 0.84rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      justify-content: space-between;
+    }
+
+    .rules-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .rule-item {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 15px;
+    }
+
+    .rule-item strong {
+      display: block;
+      margin-bottom: 3px;
+      color: var(--accent);
+      font-size: 0.9rem;
+    }
+
+    .rule-item span {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .footer-note {
+      margin-top: 16px;
+      font-size: 0.78rem;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 16, 0.78);
+      backdrop-filter: blur(6px);
+      display: grid;
+      place-items: center;
+      padding: 16px;
+      z-index: 50;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 400px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .modal-card h3 {
+      font-size: 1.05rem;
+      margin-bottom: 6px;
+    }
+
+    .modal-card p {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--surface-3);
+      border: 1px solid var(--accent);
+      color: var(--text);
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      box-shadow: var(--shadow);
+      z-index: 60;
+      max-width: 360px;
+    }
+  </style>
 </head>
 <body>
-<h1>Welcome to TJ Profit Site</h1>
-<p>Your site is working!</p>
-<a href="#">Join on WhatsApp</a>
-<a href="#">Follow on TikTok</a>
-</body>
-</html>
+  <div class="container">
+    <!-- Top Header -->
+    <header>
+      <div class="brand">
+        <div class="brand-logo">TJ</div>
+        <div>
+          <h1>TEEJAY Profits Site</h1>
+          <p>9-Week Streak &bull; 75% Reinvest / 25% Withdrawable &bull; 80/20 Withdrawal Split &bull; Slot 1 &amp; Slot 2 Controls</p>
+        </div>
+      </div>
+
+      <div class="header-right">
+        <div class="streak-pill" title="Current week inside the 9-week streak cycle">
+          <span class="dot"></span>
+          <span id="headerStreakText">Streak: Week 1 of 9</span>
+        </div>
+
+        <div class="mode-switch" role="group" aria-label="View Mode">
+          <button id="modeMemberBtn" class="mode-btn active" onclick="switchMode('member')">Member View</button>
+          <button id="modeOwnerBtn" class="mode-btn" onclick="switchMode('owner')">Owner Console</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Slot Lock Status Banner -->
+    <div id="slotLockBanner" class="banner info"></div>
+
+    <!-- Navigation Tabs -->
+    <nav class="nav-tabs" aria-label="Portal Sections">
+      <button class="tab-btn active" data-tab="overview" onclick="switchTab('overview')">Dashboard &amp; Streak</button>
+      <button class="tab-btn" data-tab="invest" onclick="switchTab('invest')">Slots, Wins &amp; Losses</button>
+      <button class="tab-btn" data-tab="withdraw" onclick="switchTab('withdraw')">Withdrawals (80/20)</button>
+      <button class="tab-btn" data-tab="rules" onclick="switchTab('rules')">Rules &amp; Join</button>
+      <button id="ownerTabBtn" class="tab-btn hidden" data-tab="owner" onclick="switchTab('owner')">Owner Controls &amp; Ledger</button>
+    </nav>
+
+    <!-- ==================== TAB 1: OVERVIEW & STREAK ==================== -->
+    <section id="tab-overview">
+      <div class="grid-4">
+        <div class="card">
+          <div class="kpi-label">Active Member</div>
+          <div class="kpi-value text-accent" id="kpiMemberName">—</div>
+          <div class="kpi-sub" id="kpiMemberMeta">Select member below</div>
+        </div>
+        <div class="card">
+          <div class="kpi-label">Active Slot Balance</div>
+          <div class="kpi-value" id="kpiActiveBalance">KES 0.00</div>
+          <div class="kpi-sub" id="kpiSlotBreakdown">Slot 1: KES 0.00 &bull; Slot 2: KES 0.00</div>
+        </div>
+        <div class="card">
+          <div class="kpi-label">Reinvest (75%) vs Withdrawable (25%)</div>
+          <div class="kpi-value text-accent" id="kpiReinvestBalance">KES 0.00</div>
+          <div class="kpi-sub" id="kpiWithdrawableSplit">Withdrawable (25%): KES 0.00</div>
+        </div>
+        <div class="card">
+          <div class="kpi-label">Withdrawn (Untouched)</div>
+          <div class="kpi-value text-emerald" id="kpiWithdrawnTotal">KES 0.00</div>
+          <div class="kpi-sub">Protected from future slot losses</div>
+        </div>
+      </div>
+
+      <!-- Member Selector Strip -->
+      <div class="card" style="margin-bottom: 16px;">
+        <div class="card-header" style="margin-bottom: 10px;">
+          <div>
+            <div class="card-title">Active Member Account</div>
+            <div class="card-subtitle">Switch between member accounts to inspect individual balances, 75/25 buckets, and withdrawals</div>
+          </div>
+          <div style="min-width: 220px;">
+            <select id="activeMemberSelect" onchange="selectMember(this.value)"></select>
+          </div>
+        </div>
+      </div>
+
+      <!-- 9-Week Streak Tracker -->
+      <div class="card" style="margin-bottom: 16px;">
+        <div class="card-header">
+          <div>
+            <div class="card-title">9-Week Streak Cycle Tracker</div>
+            <div class="card-subtitle" id="streakSubtitle">Week 1 of 9 active. Owner logs weekly outcomes and advances streak weeks.</div>
+          </div>
+          <span class="badge neutral" id="streakBadge">Cycle #1</span>
+        </div>
+        <div id="weeksGrid" class="weeks-grid"></div>
+      </div>
+
+      <!-- Slot 1 & Slot 2 Status Cards -->
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Slot 1</div>
+              <div class="card-subtitle">Primary investment slot</div>
+            </div>
+            <span id="slot1Badge" class="badge open">Unlocked</span>
+          </div>
+          <p style="font-size: 0.86rem; color: var(--muted); margin-bottom: 10px;" id="slot1Desc">
+            Withdrawals are currently allowed while Slot 1 is unlocked.
+          </p>
+          <div style="font-size: 0.9rem;">
+            <strong>Your Slot 1 Allocation:</strong> <span id="memberSlot1Amt" class="text-accent">KES 0.00</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Slot 2</div>
+              <div class="card-subtitle">Secondary investment slot</div>
+            </div>
+            <span id="slot2Badge" class="badge open">Unlocked</span>
+          </div>
+          <p style="font-size: 0.86rem; color: var(--muted); margin-bottom: 10px;" id="slot2Desc">
+            Withdrawals are currently allowed while Slot 2 is unlocked.
+          </p>
+          <div style="font-size: 0.9rem;">
+            <strong>Your Slot 2 Allocation:</strong> <span id="memberSlot2Amt" class="text-accent">KES 0.00</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: SLOTS, WINS & LOSSES ==================== -->
+    <section id="tab-invest" class="hidden">
+      <div class="grid-2">
+        <!-- Member Deposit into Slot -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Add Funds to Slot</div>
+              <div class="card-subtitle">Allocate funds to Slot 1 or Slot 2 for <span id="depositMemberLabel">Member</span></div>
+            </div>
+          </div>
+          <form onsubmit="handleMemberDeposit(event)">
+            <div class="form-grid">
+              <div class="field">
+                <label for="depositSlotSelect">Target Slot</label>
+                <select id="depositSlotSelect">
+                  <option value="slot1">Slot 1</option>
+                  <option value="slot2">Slot 2</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="depositAmountInput">Amount (KES)</label>
+                <input id="depositAmountInput" type="number" min="1" step="0.01" placeholde
