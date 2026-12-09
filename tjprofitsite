@@ -1,7 +1,10 @@
-echo "# index.html" >> README.md
-git init
-git add README.md
-git commit -m "first commit"
-git branch -M main
-git remote add origin https://github.com/thaddeausjohn25-svg/index.html.git
-git push -u origin main
+<!DOCTYPE html>
+<html>
+<head>
+<title>TJ Profit Site</title>
+</head>
+<body>
+<h1>Welcome to TJ Profit Site</h1>
+<p>Your site is working!</p>
+</body>
+</html>
