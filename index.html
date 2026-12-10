@@ -3,755 +3,543 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TEEJAY Profits Site — 9-Week Streak & Slot Portal</title>
+  <title>TEEJAY Profits Site</title>
   <style>
-    :root {
-      --bg: #070b14;
-      --surface: #0e1526;
-      --surface-2: #141e36;
-      --surface-3: #1b2847;
-      --border: rgba(148, 163, 184, 0.16);
-      --border-strong: rgba(148, 163, 184, 0.28);
-      --text: #f1f5f9;
-      --muted: #94a3b8;
-      --accent: #38bdf8;
-      --accent-2: #818cf8;
-      --emerald: #10b981;
-      --emerald-soft: rgba(16, 185, 129, 0.14);
-      --amber: #f59e0b;
-      --amber-soft: rgba(245, 158, 11, 0.14);
-      --rose: #f43f5e;
-      --rose-soft: rgba(244, 63, 94, 0.14);
-      --shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
-      --radius: 16px;
-      --radius-sm: 11px;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
+    * { box-sizing: border-box; }
     body {
-      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background:
-        radial-gradient(circle at 12% 0%, rgba(56, 189, 248, 0.12), transparent 42%),
-        radial-gradient(circle at 88% 8%, rgba(129, 140, 248, 0.12), transparent 44%),
-        var(--bg);
-      color: var(--text);
-      line-height: 1.5;
-      min-height: 100vh;
-      padding-bottom: 56px;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #0b1120;
+      color: #f8fafc;
+      max-width: 720px;
+      margin: 16px auto 88px;
+      padding: 0 14px;
     }
-
-    .container {
-      max-width: 1180px;
-      margin: 0 auto;
-      padding: 20px 18px 0;
-    }
-
-    /* Header */
-    header {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      background: rgba(14, 21, 38, 0.88);
-      backdrop-filter: blur(12px);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 16px 20px;
-      box-shadow: var(--shadow);
-      margin-bottom: 18px;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 13px;
-    }
-
-    .brand-logo {
-      width: 44px;
-      height: 44px;
+    .box {
+      background: #1e293b;
+      border: 1px solid #334155;
       border-radius: 12px;
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      padding: 15px;
+      margin-bottom: 12px;
+    }
+    .grid2 {
       display: grid;
-      place-items: center;
-      font-weight: 800;
-      font-size: 16px;
-      color: #04101f;
-      letter-spacing: -0.5px;
-      flex-shrink: 0;
-    }
-
-    .brand h1 {
-      font-size: 1.15rem;
-      font-weight: 700;
-      letter-spacing: -0.01em;
-    }
-
-    .brand p {
-      font-size: 0.82rem;
-      color: var(--muted);
-    }
-
-    .header-right {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
       gap: 10px;
+      margin: 10px 0;
     }
-
-    .streak-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 8px 13px;
-      border-radius: 999px;
-      background: var(--surface-2);
-      border: 1px solid var(--border-strong);
-      font-size: 0.84rem;
-      font-weight: 600;
+    .stat {
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 8px;
+      padding: 10px;
     }
-
-    .streak-pill .dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--emerald);
-      box-shadow: 0 0 10px var(--emerald);
+    .stat small { color: #94a3b8; display: block; font-size: 0.78rem; }
+    .stat strong { font-size: 1.05rem; color: #f8fafc; }
+    .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    button, input, select {
+      padding: 9px 12px;
+      border-radius: 8px;
+      border: 1px solid #475569;
+      background: #0f172a;
+      color: #f8fafc;
+      font-size: 0.92rem;
     }
-
-    .mode-switch {
-      display: inline-flex;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 3px;
-      gap: 3px;
-    }
-
-    .mode-btn {
-      border: none;
-      background: transparent;
-      color: var(--muted);
-      padding: 8px 14px;
-      border-radius: 9px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.16s ease;
-    }
-
-    .mode-btn.active {
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      color: #051120;
-    }
-
-    .mode-btn:hover:not(.active) {
-      color: var(--text);
-      background: var(--surface-2);
-    }
-
-    /* Navigation tabs */
-    .nav-tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 18px;
-    }
-
-    .tab-btn {
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--muted);
-      padding: 9px 15px;
-      border-radius: 11px;
-      font-size: 0.86rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-
-    .tab-btn:hover {
-      color: var(--text);
-      border-color: var(--border-strong);
-    }
-
-    .tab-btn.active {
-      background: var(--surface-3);
-      color: var(--text);
-      border-color: var(--accent);
-      box-shadow: inset 0 0 0 1px rgba(56, 189, 248, 0.25);
-    }
-
-    /* Banners & Alerts */
-    .banner {
-      border-radius: var(--radius-sm);
-      padding: 13px 16px;
-      margin-bottom: 16px;
-      font-size: 0.88rem;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-    }
-
-    .banner.warn {
-      background: var(--amber-soft);
-      border-color: rgba(245, 158, 11, 0.38);
-      color: #fde68a;
-    }
-
-    .banner.info {
-      background: rgba(56, 189, 248, 0.1);
-      border-color: rgba(56, 189, 248, 0.32);
-      color: #bae6fd;
-    }
-
-    .banner.success {
-      background: var(--emerald-soft);
-      border-color: rgba(16, 185, 129, 0.35);
-      color: #a7f3d0;
-    }
-
-    /* Grid & Cards */
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 16px;
-      margin-bottom: 16px;
-    }
-
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 16px;
-      margin-bottom: 16px;
-    }
-
-    .grid-4 {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 14px;
-      margin-bottom: 16px;
-    }
-
-    @media (max-width: 920px) {
-      .grid-4 {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-      .grid-3 {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    @media (max-width: 720px) {
-      .grid-2, .grid-4 {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 18px;
-      box-shadow: var(--shadow);
-    }
-
-    .card-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-
-    .card-title {
-      font-size: 0.98rem;
-      font-weight: 700;
-    }
-
-    .card-subtitle {
-      font-size: 0.8rem;
-      color: var(--muted);
-      margin-top: 2px;
-    }
-
-    .kpi-label {
-      font-size: 0.78rem;
-      color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      margin-bottom: 6px;
-    }
-
-    .kpi-value {
-      font-size: 1.5rem;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-    }
-
-    .kpi-sub {
-      font-size: 0.78rem;
-      color: var(--muted);
-      margin-top: 4px;
-    }
-
-    .text-emerald { color: var(--emerald); }
-    .text-amber { color: var(--amber); }
-    .text-rose { color: var(--rose); }
-    .text-accent { color: var(--accent); }
-
-    /* Badges */
+    button { cursor: pointer; background: #0284c7; border: none; font-weight: 700; }
+    button.lock { background: #dc2626; }
+    button.open { background: #16a34a; }
+    button.gold { background: #d97706; color: #fff; }
+    button.ghost { background: #334155; }
+    .msg { color: #fde047; margin-top: 8px; font-size: 0.88rem; min-height: 18px; }
+    .muted { color: #94a3b8; font-size: 0.86rem; }
     .badge {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 0.75rem;
-      font-weight: 700;
-      border: 1px solid transparent;
-    }
-
-    .badge.open {
-      background: var(--emerald-soft);
-      color: #6ee7b7;
-      border-color: rgba(16, 185, 129, 0.35);
-    }
-
-    .badge.locked {
-      background: var(--rose-soft);
-      color: #fda4af;
-      border-color: rgba(244, 63, 94, 0.35);
-    }
-
-    .badge.neutral {
-      background: var(--surface-3);
-      color: var(--muted);
-      border-color: var(--border);
-    }
-
-    .badge.win {
-      background: var(--emerald-soft);
-      color: #6ee7b7;
-    }
-
-    .badge.loss {
-      background: var(--rose-soft);
-      color: #fda4af;
-    }
-
-    .badge.warn {
-      background: var(--amber-soft);
-      color: #fde68a;
-    }
-
-    /* 9-Week Streak Tracker */
-    .weeks-grid {
-      display: grid;
-      grid-template-columns: repeat(9, minmax(0, 1fr));
-      gap: 8px;
-      margin-top: 10px;
-    }
-
-    @media (max-width: 780px) {
-      .weeks-grid {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-      }
-    }
-
-    .week-box {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 11px;
-      padding: 10px 8px;
-      text-align: center;
-    }
-
-    .week-box.current {
-      border-color: var(--accent);
-      background: rgba(56, 189, 248, 0.12);
-    }
-
-    .week-box .wk-num {
-      font-size: 0.74rem;
-      color: var(--muted);
-      font-weight: 700;
-    }
-
-    .week-box .wk-status {
-      font-size: 0.74rem;
-      font-weight: 700;
-      margin-top: 4px;
-      display: block;
-    }
-
-    /* Forms & Controls */
-    .form-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
-      gap: 12px;
-      align-items: end;
-    }
-
-    .field {
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-    }
-
-    label {
-      font-size: 0.78rem;
-      color: var(--muted);
-      font-weight: 600;
-    }
-
-    input, select {
-      width: 100%;
-      background: var(--bg);
-      border: 1px solid var(--border-strong);
-      color: var(--text);
-      padding: 10px 12px;
-      border-radius: 10px;
-      font-size: 0.9rem;
-      outline: none;
-    }
-
-    input:focus, select:focus {
-      border-color: var(--accent);
-      box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.18);
-    }
-
-    button.btn {
-      border: 1px solid var(--border-strong);
-      background: var(--surface-2);
-      color: var(--text);
-      padding: 10px 15px;
-      border-radius: 10px;
-      font-size: 0.86rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.15s ease;
-      display: inline-flex;
-      align-items: center;
       justify-content: center;
-      gap: 6px;
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: #d97706;
+      color: #0b1120;
+      font-weight: 900;
+      user-select: none;
+      cursor: pointer;
     }
-
-    button.btn:hover:not(:disabled) {
-      background: var(--surface-3);
-      transform: translateY(-1px);
+    .top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
     }
-
-    button.btn:disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
+    .page { display: none; }
+    .page.active { display: block; }
+    .nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: #0f172a;
+      border-top: 1px solid #334155;
+      display: flex;
+      justify-content: space-around;
+      padding: 8px 6px;
+      z-index: 20;
     }
-
-    button.btn.primary {
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      color: #051120;
-      border: none;
-    }
-
-    button.btn.success {
-      background: rgba(16, 185, 129, 0.2);
-      border-color: rgba(16, 185, 129, 0.45);
-      color: #6ee7b7;
-    }
-
-    button.btn.danger {
-      background: rgba(244, 63, 94, 0.18);
-      border-color: rgba(244, 63, 94, 0.45);
-      color: #fda4af;
-    }
-
-    button.btn.warn {
-      background: rgba(245, 158, 11, 0.18);
-      border-color: rgba(245, 158, 11, 0.45);
-      color: #fde68a;
-    }
-
-    button.btn.sm {
-      padding: 6px 10px;
-      font-size: 0.78rem;
+    .nav button {
+      flex: 1;
+      max-width: 170px;
+      background: transparent;
+      color: #94a3b8;
+      padding: 9px 4px;
+      font-size: 0.85rem;
       border-radius: 8px;
     }
-
-    /* Tables */
-    .table-wrap {
-      overflow-x: auto;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.85rem;
-    }
-
-    th, td {
-      padding: 11px 12px;
-      text-align: left;
-      border-bottom: 1px solid var(--border);
-      white-space: nowrap;
-    }
-
-    th {
-      background: var(--surface-2);
-      color: var(--muted);
-      font-size: 0.75rem;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-    }
-
-    tr:last-child td {
-      border-bottom: none;
-    }
-
-    tr:hover td {
-      background: rgba(255, 255, 255, 0.02);
-    }
-
-    .split-preview {
-      margin-top: 12px;
-      padding: 12px 14px;
-      border-radius: 11px;
-      background: var(--surface-2);
-      border: 1px dashed var(--border-strong);
-      font-size: 0.84rem;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 14px;
-      justify-content: space-between;
-    }
-
-    .rules-list {
-      display: grid;
-      gap: 10px;
-    }
-
-    .rule-item {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 13px 15px;
-    }
-
-    .rule-item strong {
-      display: block;
-      margin-bottom: 3px;
-      color: var(--accent);
-      font-size: 0.9rem;
-    }
-
-    .rule-item span {
-      font-size: 0.84rem;
-      color: var(--muted);
-    }
-
-    .footer-note {
-      margin-top: 16px;
-      font-size: 0.78rem;
-      color: var(--muted);
-      text-align: center;
-    }
-
-    .hidden {
-      display: none !important;
-    }
-
-    /* Modal */
-    .modal-backdrop {
+    .nav button.active { background: #1e293b; color: #fbbf24; }
+    #splash {
       position: fixed;
       inset: 0;
-      background: rgba(2, 6, 16, 0.78);
-      backdrop-filter: blur(6px);
-      display: grid;
-      place-items: center;
-      padding: 16px;
+      background: #0b1120;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
       z-index: 50;
     }
-
-    .modal-card {
-      width: 100%;
-      max-width: 400px;
-      background: var(--surface);
-      border: 1px solid var(--border-strong);
-      border-radius: var(--radius);
-      padding: 22px;
-      box-shadow: var(--shadow);
-    }
-
-    .modal-card h3 {
-      font-size: 1.05rem;
-      margin-bottom: 6px;
-    }
-
-    .modal-card p {
-      font-size: 0.84rem;
-      color: var(--muted);
+    #splash .logo-big {
+      width: 78px;
+      height: 78px;
+      border-radius: 18px;
+      background: #d97706;
+      color: #0b1120;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.9rem;
+      font-weight: 900;
       margin-bottom: 14px;
     }
-
-    .modal-actions {
-      display: flex;
-      justify-content: flex-end;
-      gap: 8px;
-      margin-top: 14px;
+    .bar {
+      width: 220px;
+      height: 6px;
+      background: #1e293b;
+      border-radius: 99px;
+      overflow: hidden;
+      margin: 14px 0;
     }
-
-    .toast {
-      position: fixed;
-      bottom: 20px;
-      right: 20px;
-      background: var(--surface-3);
-      border: 1px solid var(--accent);
-      color: var(--text);
-      padding: 12px 16px;
-      border-radius: 12px;
+    .bar > div {
+      width: 100%;
+      height: 100%;
+      background: #fbbf24;
+      animation: load5s 5s linear forwards;
+      transform-origin: left;
+    }
+    @keyframes load5s { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+    .log-item { border-top: 1px solid #334155; padding: 8px 0; font-size: 0.85rem; }
+    .req-item {
+      border-top: 1px solid #334155;
+      padding: 8px 0;
       font-size: 0.86rem;
-      font-weight: 600;
-      box-shadow: var(--shadow);
-      z-index: 60;
-      max-width: 360px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <!-- Top Header -->
-    <header>
-      <div class="brand">
-        <div class="brand-logo">TJ</div>
-        <div>
-          <h1>TEEJAY Profits Site</h1>
-          <p>9-Week Streak &bull; 75% Reinvest / 25% Withdrawable &bull; 80/20 Withdrawal Split &bull; Slot 1 &amp; Slot 2 Controls</p>
-        </div>
+
+  <!-- 5-Second Splash Screen -->
+  <div id="splash">
+    <div class="logo-big">TJ</div>
+    <h2 style="margin:0 0 6px; color:#fbbf24;">TEEJAY Profits Site</h2>
+    <p class="muted" style="margin:0;">Loading 9-Week Streak &amp; Profit Tracker...</p>
+    <div class="bar"><div></div></div>
+    <button class="gold" onclick="hideSplash()">Enter Now</button>
+  </div>
+
+  <!-- Top Header -->
+  <div class="top">
+    <div class="row">
+      <div id="tjBadge" class="badge" onclick="tapBadge()" title="TJ">TJ</div>
+      <div>
+        <h3 style="margin:0;">TEEJAY Profits Site</h3>
+        <div class="muted" id="whoLine">Member: Member • Ref: TJ-000000</div>
       </div>
+    </div>
+    <span class="muted" id="wkTop">Week 1 of 9</span>
+  </div>
 
-      <div class="header-right">
-        <div class="streak-pill" title="Current week inside the 9-week streak cycle">
-          <span class="dot"></span>
-          <span id="headerStreakText">Streak: Week 1 of 9</span>
-        </div>
-
-        <div class="mode-switch" role="group" aria-label="View Mode">
-          <button id="modeMemberBtn" class="mode-btn active" onclick="switchMode('member')">Member View</button>
-          <button id="modeOwnerBtn" class="mode-btn" onclick="switchMode('owner')">Owner Console</button>
-        </div>
+  <!-- HOME TAB -->
+  <div id="page-home" class="page active">
+    <div class="box">
+      <p class="muted" style="margin-top:0;">9-Week Streak • 75% Reinvest / 25% Withdrawable • Min KES 50 • 80% Member / 20% Owner</p>
+      <div class="row">
+        <strong>Streak:</strong> <span id="wk">Week 1 of 9</span>
+        <button onclick="nextWeek()">Next Week</button>
+        <button class="ghost" onclick="resetWeek()">Reset</button>
       </div>
-    </header>
-
-    <!-- Slot Lock Status Banner -->
-    <div id="slotLockBanner" class="banner info"></div>
-
-    <!-- Navigation Tabs -->
-    <nav class="nav-tabs" aria-label="Portal Sections">
-      <button class="tab-btn active" data-tab="overview" onclick="switchTab('overview')">Dashboard &amp; Streak</button>
-      <button class="tab-btn" data-tab="invest" onclick="switchTab('invest')">Slots, Wins &amp; Losses</button>
-      <button class="tab-btn" data-tab="withdraw" onclick="switchTab('withdraw')">Withdrawals (80/20)</button>
-      <button class="tab-btn" data-tab="rules" onclick="switchTab('rules')">Rules &amp; Join</button>
-      <button id="ownerTabBtn" class="tab-btn hidden" data-tab="owner" onclick="switchTab('owner')">Owner Controls &amp; Ledger</button>
-    </nav>
-
-    <!-- ==================== TAB 1: OVERVIEW & STREAK ==================== -->
-    <section id="tab-overview">
-      <div class="grid-4">
-        <div class="card">
-          <div class="kpi-label">Active Member</div>
-          <div class="kpi-value text-accent" id="kpiMemberName">—</div>
-          <div class="kpi-sub" id="kpiMemberMeta">Select member below</div>
-        </div>
-        <div class="card">
-          <div class="kpi-label">Active Slot Balance</div>
-          <div class="kpi-value" id="kpiActiveBalance">KES 0.00</div>
-          <div class="kpi-sub" id="kpiSlotBreakdown">Slot 1: KES 0.00 &bull; Slot 2: KES 0.00</div>
-        </div>
-        <div class="card">
-          <div class="kpi-label">Reinvest (75%) vs Withdrawable (25%)</div>
-          <div class="kpi-value text-accent" id="kpiReinvestBalance">KES 0.00</div>
-          <div class="kpi-sub" id="kpiWithdrawableSplit">Withdrawable (25%): KES 0.00</div>
-        </div>
-        <div class="card">
-          <div class="kpi-label">Withdrawn (Untouched)</div>
-          <div class="kpi-value text-emerald" id="kpiWithdrawnTotal">KES 0.00</div>
-          <div class="kpi-sub">Protected from future slot losses</div>
-        </div>
+      <hr style="margin:12px 0; border-color:#334155;">
+      <div class="row">
+        <span>Slot 1: <strong id="s1st">Unlocked</strong></span>
+        <button id="s1btn" class="lock" onclick="toggleSlot('s1')">Lock Slot 1</button>
+        <span>Slot 2: <strong id="s2st">Unlocked</strong></span>
+        <button id="s2btn" class="lock" onclick="toggleSlot('s2')">Lock Slot 2</button>
       </div>
+    </div>
 
-      <!-- Member Selector Strip -->
-      <div class="card" style="margin-bottom: 16px;">
-        <div class="card-header" style="margin-bottom: 10px;">
-          <div>
-            <div class="card-title">Active Member Account</div>
-            <div class="card-subtitle">Switch between member accounts to inspect individual balances, 75/25 buckets, and withdrawals</div>
-          </div>
-          <div style="min-width: 220px;">
-            <select id="activeMemberSelect" onchange="selectMember(this.value)"></select>
-          </div>
-        </div>
+    <div class="box">
+      <h3 style="margin-top:0;">Balances &amp; Win / Loss</h3>
+      <div class="grid2">
+        <div class="stat"><small>Active Balance</small><strong id="bal">KES 1,000</strong></div>
+        <div class="stat"><small>Reinvest (75%)</small><strong id="reinv">KES 750</strong></div>
+        <div class="stat"><small>Withdrawable (25%)</small><strong id="withd">KES 250</strong></div>
+        <div class="stat"><small>Past Withdrawn / Owner (20%)</small><strong id="paidOwner">KES 0 / KES 0</strong></div>
       </div>
-
-      <!-- 9-Week Streak Tracker -->
-      <div class="card" style="margin-bottom: 16px;">
-        <div class="card-header">
-          <div>
-            <div class="card-title">9-Week Streak Cycle Tracker</div>
-            <div class="card-subtitle" id="streakSubtitle">Week 1 of 9 active. Owner logs weekly outcomes and advances streak weeks.</div>
-          </div>
-          <span class="badge neutral" id="streakBadge">Cycle #1</span>
-        </div>
-        <div id="weeksGrid" class="weeks-grid"></div>
+      <div class="row">
+        <input id="pct" type="number" value="20" style="width:85px;" />
+        <button class="open" onclick="applyOutcome(true)">Record Win (%)</button>
+        <button class="lock" onclick="applyOutcome(false)">Record Loss (%)</button>
       </div>
+      <div id="homeMsg" class="msg"></div>
+    </div>
 
-      <!-- Slot 1 & Slot 2 Status Cards -->
-      <div class="grid-2">
-        <div class="card">
-          <div class="card-header">
-            <div>
-              <div class="card-title">Slot 1</div>
-              <div class="card-subtitle">Primary investment slot</div>
-            </div>
-            <span id="slot1Badge" class="badge open">Unlocked</span>
-          </div>
-          <p style="font-size: 0.86rem; color: var(--muted); margin-bottom: 10px;" id="slot1Desc">
-            Withdrawals are currently allowed while Slot 1 is unlocked.
-          </p>
-          <div style="font-size: 0.9rem;">
-            <strong>Your Slot 1 Allocation:</strong> <span id="memberSlot1Amt" class="text-accent">KES 0.00</span>
-          </div>
-        </div>
+    <div class="box">
+      <h3 style="margin-top:0;">Recent Activity</h3>
+      <div id="logs" class="muted">No activity yet.</div>
+    </div>
+  </div>
 
-        <div class="card">
-          <div class="card-header">
-            <div>
-              <div class="card-title">Slot 2</div>
-              <div class="card-subtitle">Secondary investment slot</div>
-            </div>
-            <span id="slot2Badge" class="badge open">Unlocked</span>
-          </div>
-          <p style="font-size: 0.86rem; color: var(--muted); margin-bottom: 10px;" id="slot2Desc">
-            Withdrawals are currently allowed while Slot 2 is unlocked.
-          </p>
-          <div style="font-size: 0.9rem;">
-            <strong>Your Slot 2 Allocation:</strong> <span id="memberSlot2Amt" class="text-accent">KES 0.00</span>
-          </div>
-        </div>
+  <!-- DEPOSIT TAB -->
+  <div id="page-deposit" class="page">
+    <div class="box">
+      <h3 style="margin-top:0;">Manual M-Pesa / Till Deposit</h3>
+      <p class="muted">Send payment manually via <strong id="payModeLbl">Personal Phone</strong>, then log your M-Pesa confirmation code.</p>
+      <p><strong>Receiving Target:</strong> <span id="payDest">0700 000 000</span></p>
+      <p><strong>Member Reference ID:</strong> <strong id="refShow">TJ-000000</strong></p>
+      <div class="row">
+        <input id="dAmt" type="number" placeholder="Amount (KES)" style="width:135px;" />
+        <input id="dCode" type="text" placeholder="M-Pesa Code (e.g. QWE123RT)" style="width:195px;" />
+        <button class="open" onclick="submitDeposit()">Log Pending Deposit</button>
       </div>
-    </section>
+      <div id="depMsg" class="msg"></div>
+    </div>
 
-    <!-- ==================== TAB 2: SLOTS, WINS & LOSSES ==================== -->
-    <section id="tab-invest" class="hidden">
-      <div class="grid-2">
-        <!--  i
+    <div class="box">
+      <h3 style="margin-top:0;">Deposit History</h3>
+      <div id="depList" class="muted">No deposits logged yet.</div>
+    </div>
+  </div>
+
+  <!-- WITHDRAW TAB -->
+  <div id="page-withdraw" class="page">
+    <div class="box">
+      <h3 style="margin-top:0;">Withdraw (Min KES 50 • 80/20 Split)</h3>
+      <p class="muted">Withdrawable (25%): <strong id="withdTab">KES 250</strong> • Active Balance: <strong id="balTab">KES 1,000</strong></p>
+      <div class="row">
+        <input id="wAmt" type="number" placeholder="Amount (KES)" style="width:140px;" />
+        <button class="ghost" onclick="withdrawFull()">Withdraw All</button>
+        <button class="open" onclick="withdraw()">Withdraw</button>
+      </div>
+      <div id="wMsg" class="msg"></div>
+    </div>
+  </div>
+
+  <!-- PROFILE TAB -->
+  <div id="page-profile" class="page">
+    <div class="box">
+      <h3 style="margin-top:0;">Member Profile &amp; 60s OTP</h3>
+      <p class="muted">Saved in browser <code>localStorage</code>. Includes password &amp; 60-second OTP verification.</p>
+      <div class="row" style="margin-bottom:10px;">
+        <input id="pName" type="text" placeholder="Full Name" style="width:155px;" />
+        <input id="pPhone" type="tel" placeholder="Phone (07...)" style="width:145px;" />
+        <input id="pPass" type="password" placeholder="Password (min 4 chars)" style="width:175px;" />
+      </div>
+      <div class="row">
+        <button class="gold" onclick="sendOtp()">Send OTP (60s)</button>
+        <input id="pOtp" type="text" placeholder="OTP Code" style="width:105px;" />
+        <button class="open" onclick="saveProfile()">Save Profile</button>
+        <button class="ghost" onclick="clearProfile()">New Ref ID</button>
+      </div>
+      <div id="pMsg" class="msg"></div>
+    </div>
+  </div>
+
+  <!-- HIDDEN OWNER CONSOLE (5 taps on TJ badge + PIN 1234) -->
+  <div id="ownerBox" class="box" style="display:none; border: 1px solid #f59e0b;">
+    <h3 style="margin-top:0; color:#fbbf24;">Owner Console (PIN Unlocked)</h3>
+    <div class="row" style="margin-bottom:10px;">
+      <select id="setMode">
+        <option value="Personal Phone">Personal Phone</option>
+        <option value="Buy Goods Till">Buy Goods Till</option>
+      </select>
+      <input id="setPay" type="text" placeholder="Phone or Till Number" style="width:190px;" />
+      <button class="gold" onclick="savePayDest()">Save Target</button>
+      <button class="lock" onclick="closeOwner()">Hide</button>
+    </div>
+    <div id="ownerPending" class="muted">No pending deposits.</div>
+    <div id="oMsg" class="msg"></div>
+  </div>
+
+  <!-- Bottom Navigation -->
+  <div class="nav">
+    <button id="nav-home" class="active" onclick="goTab('home')">Home</button>
+    <button id="nav-deposit" onclick="goTab('deposit')">Deposit</button>
+    <button id="nav-withdraw" onclick="goTab('withdraw')">Withdraw</button>
+    <button id="nav-profile" onclick="goTab('profile')">Profile</button>
+  </div>
+
+  <script>
+    const K = "tj_profits_v4";
+    function makeMember() {
+      return {
+        name: "Member",
+        phone: "",
+        pass: "",
+        ref: "TJ-" + Math.floor(100000 + Math.random() * 900000)
+      };
+    }
+
+    let d = JSON.parse(localStorage.getItem(K)) || {
+      week: 1,
+      s1: false,
+      s2: false,
+      bal: 1000,
+      reinv: 750,
+      withd: 250,
+      paid: 0,
+      owner: 0,
+      payMode: "Personal Phone",
+      payDest: "0700 000 000",
+      member: makeMember(),
+      otpCode: "",
+      otpExp: 0,
+      deposits: [],
+      logs: []
+    };
+
+    const kes = n => "KES " + Math.round(n).toLocaleString();
+    function save() { localStorage.setItem(K, JSON.stringify(d)); render(); }
+    function addLog(text) {
+      d.logs.unshift(new Date().toLocaleTimeString() + " — " + text);
+      d.logs = d.logs.slice(0, 15);
+    }
+    function setMsg(id, text) { document.getElementById(id).textContent = text; }
+
+    function hideSplash() {
+      const el = document.getElementById("splash");
+      if (el) el.style.display = "none";
+    }
+    setTimeout(hideSplash, 5000);
+
+    function goTab(tab) {
+      ["home", "deposit", "withdraw", "profile"].forEach(t => {
+        document.getElementById("page-" + t).classList.toggle("active", t === tab);
+        document.getElementById("nav-" + t).classList.toggle("active", t === tab);
+      });
+    }
+
+    let taps = 0, tapTimer = null;
+    function tapBadge() {
+      taps++;
+      clearTimeout(tapTimer);
+      tapTimer = setTimeout(() => { taps = 0; }, 2200);
+      if (taps >= 5) {
+        taps = 0;
+        const pin = prompt("Enter Owner PIN:");
+        if (pin === "1234") {
+          document.getElementById("ownerBox").style.display = "block";
+          document.getElementById("setMode").value = d.payMode;
+          document.getElementById("setPay").value = d.payDest;
+          setMsg("oMsg", "Owner console unlocked.");
+          render();
+        } else if (pin !== null) {
+          alert("Incorrect PIN.");
+        }
+      }
+    }
+    function closeOwner() { document.getElementById("ownerBox").style.display = "none"; }
+
+    function savePayDest() {
+      const mode = document.getElementById("setMode").value;
+      const val = document.getElementById("setPay").value.trim();
+      if (!val) return setMsg("oMsg", "Enter a phone or Till number.");
+      d.payMode = mode;
+      d.payDest = val;
+      addLog("Payment target set (" + mode + "): " + val);
+      setMsg("oMsg", "Payment target saved.");
+      save();
+    }
+
+    function nextWeek() {
+      d.week = d.week >= 9 ? 1 : d.week + 1;
+      addLog("Streak moved to Week " + d.week + " of 9");
+      save();
+    }
+    function resetWeek() {
+      d.week = 1;
+      addLog("Streak reset to Week 1 of 9");
+      save();
+    }
+
+    function toggleSlot(slot) {
+      d[slot] = !d[slot];
+      const msg = (slot === "s1" ? "Slot 1" : "Slot 2") + (d[slot] ? " locked." : " unlocked.");
+      addLog(msg);
+      setMsg("homeMsg", msg);
+      save();
+    }
+
+    function applyOutcome(isWin) {
+      const pct = parseFloat(document.getElementById("pct").value) || 0;
+      if (pct <= 0 || d.bal <= 0) return;
+      if (isWin) {
+        const profit = d.bal * (pct / 100);
+        d.bal += profit;
+        d.reinv += profit * 0.75;
+        d.withd += profit * 0.25;
+        const msg = "Win +" + kes(profit) + " (75% reinvest / 25% withdrawable).";
+        addLog(msg);
+        setMsg("homeMsg", msg);
+      } else {
+        const loss = Math.min(d.bal, d.bal * (pct / 100));
+        d.bal -= loss;
+        d.reinv = Math.min(d.reinv, d.bal);
+        d.withd = Math.max(0, d.bal - d.reinv);
+        const msg = "Loss -" + kes(loss) + " (past withdrawals untouched).";
+        addLog(msg);
+        setMsg("homeMsg", msg);
+      }
+      save();
+    }
+
+    function submitDeposit() {
+      const amt = parseFloat(document.getElementById("dAmt").value) || 0;
+      const code = document.getElementById("dCode").value.trim().toUpperCase();
+      if (amt < 50) return setMsg("depMsg", "Minimum deposit is KES 50.");
+      if (!code) return setMsg("depMsg", "Enter the M-Pesa confirmation code.");
+      const id = "DEP-" + Math.floor(1000 + Math.random() * 9000);
+      d.deposits.unshift({ id, amt, code, ref: d.member.ref, status: "Pending" });
+      d.deposits = d.deposits.slice(0, 15);
+      document.getElementById("dAmt").value = "";
+      document.getElementById("dCode").value = "";
+      const msg = "Logged pending deposit " + kes(amt) + " [" + code + "] (" + id + ").";
+      addLog(msg);
+      setMsg("depMsg", msg);
+      save();
+    }
+
+    function approveDeposit(id) {
+      const item = d.deposits.find(x => x.id === id);
+      if (!item || item.status !== "Pending") return;
+      item.status = "Approved";
+      d.bal += item.amt;
+      d.reinv += item.amt * 0.75;
+      d.withd += item.amt * 0.25;
+      const msg = "Approved " + kes(item.amt) + " [" + item.code + "] (" + item.id + ").";
+      addLog(msg);
+      setMsg("oMsg", msg);
+      save();
+    }
+
+    function rejectDeposit(id) {
+      const item = d.deposits.find(x => x.id === id);
+      if (!item || item.status !== "Pending") return;
+      item.status = "Rejected";
+      addLog("Rejected " + item.id + " [" + item.code + "].");
+      setMsg("oMsg", "Rejected " + item.id + ".");
+      save();
+    }
+
+    function withdrawFull() {
+      document.getElementById("wAmt").value = Math.floor(d.bal);
+    }
+
+    function withdraw() {
+      if (d.s1 || d.s2) return setMsg("wMsg", "Withdrawals blocked while Slot 1 or Slot 2 is locked.");
+      const amt = parseFloat(document.getElementById("wAmt").value) || 0;
+      if (amt < 50) return setMsg("wMsg", "Minimum withdrawal is KES 50.");
+      if (amt > d.bal) return setMsg("wMsg", "Amount exceeds active balance.");
+
+      const memberNet = amt * 0.8;
+      const ownerCut = amt * 0.2;
+      d.bal -= amt;
+      const fromWithd = Math.min(d.withd, amt);
+      d.withd -= fromWithd;
+      d.reinv = Math.max(0, d.reinv - (amt - fromWithd));
+      d.paid += memberNet;
+      d.owner += ownerCut;
+      document.getElementById("wAmt").value = "";
+      const msg = "Withdrew " + kes(amt) + ": Member " + kes(memberNet) + " (80%), Owner " + kes(ownerCut) + " (20%).";
+      addLog(msg);
+      setMsg("wMsg", msg);
+      save();
+    }
+
+    function sendOtp() {
+      d.otpCode = String(Math.floor(1000 + Math.random() * 9000));
+      d.otpExp = Date.now() + 60000;
+      document.getElementById("pOtp").value = d.otpCode;
+      setMsg("pMsg", "OTP generated (60s): " + d.otpCode);
+      save();
+    }
+
+    function saveProfile() {
+      const name = document.getElementById("pName").value.trim();
+      const phone = document.getElementById("pPhone").value.trim();
+      const pass = document.getElementById("pPass").value;
+      const otp = document.getElementById("pOtp").value.trim();
+      if (!name) return setMsg("pMsg", "Please enter your name.");
+      if (!phone) return setMsg("pMsg", "Please enter your phone number.");
+      if (pass.length < 4) return setMsg("pMsg", "Password must be at least 4 characters.");
+      if (d.member.pass && d.member.pass !== pass) {
+        return setMsg("pMsg", "Wrong password for this saved profile.");
+      }
+      if (d.otpCode && (Date.now() > d.otpExp || otp !== d.otpCode)) {
+        return setMsg("pMsg", "OTP expired (60s) or invalid. Tap Send OTP (60s).");
+      }
+      d.member.name = name;
+      d.member.phone = phone;
+      d.member.pass = pass;
+      d.otpCode = "";
+      document.getElementById("pOtp").value = "";
+      addLog("Profile saved for " + name + " (" + d.member.ref + ")");
+      setMsg("pMsg", "Profile saved (" + d.member.ref + ").");
+      save();
+    }
+
+    function clearProfile() {
+      d.member = makeMember();
+      document.getElementById("pName").value = d.member.name;
+      document.getElementById("pPhone").value = "";
+      document.getElementById("pPass").value = "";
+      document.getElementById("pOtp").value = "";
+      addLog("Generated new Member Ref: " + d.member.ref);
+      setMsg("pMsg", "New Ref ID created: " + d.member.ref);
+      save();
+    }
+
+    function render() {
+      document.getElementById("wk").textContent = "Week " + d.week + " of 9";
+      document.getElementById("wkTop").textContent = "Week " + d.week + " of 9";
+      document.getElementById("whoLine").textContent = "Member: " + d.member.name + " • Ref: " + d.member.ref;
+      document.getElementById("refShow").textContent = d.member.ref;
+      document.getElementById("payModeLbl").textContent = d.payMode;
+      document.getElementById("payDest").textContent = d.payDest;
+      document.getElementById("s1st").textContent = d.s1 ? "Locked" : "Unlocked";
+      document.getElementById("s2st").textContent = d.s2 ? "Locked" : "Unlocked";
+      document.getElementById("s1btn").textContent = d.s1 ? "Unlock Slot 1" : "Lock Slot 1";
+      document.getElementById("s2btn").textContent = d.s2 ? "Unlock Slot 2" : "Lock Slot 2";
+      document.getElementById("bal").textContent = kes(d.bal);
+      document.getElementById("balTab").textContent = kes(d.bal);
+      document.getElementById("reinv").textContent = kes(d.reinv);
+      document.getElementById("withd").textContent = kes(d.withd);
+      document.getElementById("withdTab").textContent = kes(d.withd);
+      document.getElementById("paidOwner").textContent = kes(d.paid) + " / " + kes(d.owner);
+
+      const depList = document.getElementById("depList");
+      depList.innerHTML = d.deposits.length
+        ? d.deposits.map(x => `<div class="log-item"><strong>${x.id}</strong> • ${kes(x.amt)}
+     
